@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>For Angel</title>
+<style>
+  :root{--bg:#081226;--card:#071326;--accent:#7ad1ff;--muted:#98a8b8;--white:#f0f6ff}
+  *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial}
+  body{margin:0;background:linear-gradient(180deg,#041025 0%, var(--bg) 100%);color:var(--white);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+  .card{width:100%;max-width:720px;background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+  h1{margin:0;font-size:22px;color:var(--accent);letter-spacing:0.2px}
+  p{color:var(--white);line-height:1.5;margin-top:10px}
+  .hint{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;margin-top:12px;color:var(--muted)}
+  .btn{display:inline-block;margin-top:18px;padding:10px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#5fb4ff);color:#021428;font-weight:700;text-decoration:none}
+  .center{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:18px}
+  input[type="password"]{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--white);margin-top:8px}
+  .small{font-size:13px;color:var(--muted)}
+  .message{white-space:pre-line;background:rgba(255,255,255,0.02);padding:16px;border-radius:10px;margin-top:12px;color:var(--white)}
+  .hidden{display:none}
+  footer{margin-top:14px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+  <main class="card" id="landing">
+    <h1>For Angel</h1>
+    <p>Hey Angel — there’s a short private note here. I wanted to say it before I leave school.</p>
+
+    <div class="hint">
+      <div class="small">Password hint</div>
+      <div style="margin-top:6px;font-weight:600">My name’s first five letters in numbers</div>
+    </div>
+
+    <div class="center">
+      <a class="btn" id="proceedBtn" href="#" role="button">Proceed →</a>
+    </div>
+
+    <footer class="small">Open privately. This is meant for you only.</footer>
+  </main>
+
+  <section class="card hidden" id="passPanel" aria-hidden="true">
+    <h1>Enter password</h1>
+    <p class="small" style="margin-top:8px">Type the password to reveal the message. Please read it privately.</p>
+    <input id="pwdInput" type="password" placeholder="Enter password" autocomplete="off" />
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <a class="btn" id="unlockBtn" href="#" role="button">Unlock</a>
+      <a class="small" id="backBtn" href="#" style="align-self:center;color:var(--muted);text-decoration:underline">Back</a>
+    </div>
+    <div id="passMsg" class="small" style="margin-top:12px;color:var(--muted)"></div>
+  </section>
+
+  <section class="card hidden" id="msgPanel" aria-hidden="true">
+    <h1 style="color:var(--accent)">A short note</h1>
+    <div id="finalMessage" class="message"></div>
+    <div style="margin-top:14px" class="small">I trust you'll treat this privately.</div>
+    <div style="margin-top:12px" class="center">
+      <a id="doneBtn" class="btn" href="#">Done</a>
+    </div>
+  </section>
+
+<script>
+/* --------- CONFIG: set your numeric password below --------- */
+/* Replace the string "REPLACE_WITH_NUMERIC" with your numeric password (e.g. 12345) */
+const PLAIN_PASSWORD = "REPLACE_WITH_NUMERIC";
+/* ----------------------------------------------------------- */
+
+/* Paste your final message here (keep newlines) */
+const YOUR_MESSAGE = `Hey Angel,
+
+Maybe this message will surprise you, but I just wanted to tell you something honestly before I leave.
+
+You’re a really good girl — simple, happy by nature, and honestly one of the few people who made my school days feel lighter and happier. Class 9 will always be my favorite year, and that’s because of you, Isha, Karamveer, and Komal — but mostly because of you and Karamveer. You made that time special without even trying.
+
+There’s something about your presence — your calmness, your smile — that just makes things feel better. That kind of energy is rare.
+
+This is my last year here, and I didn’t want to leave without saying what I truly feel. I’ve always respected you and liked your nature — simple, real, and especially your cheerful way of living.
+
+This message is only for you, not for anyone else. I’m trusting you with it because I believe you understand things deeply and know how to value what’s pure. If you ever decide to share it, that’s your choice — I’ll still respect you and your feelings completely.
+
+But honestly, I think keeping this between us is better for both of us. Some things mean more when they stay private.
+
+I just wanted you to know this once, honestly, before time takes us in different directions. That’s all.
+
+You’re a good soul, Angel — stay the same, keep smiling, and never lose that happy energy that makes you, you.
+`;
+
+/* ---------- no edits needed below unless you know JS ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  const landing = document.getElementById('landing');
+  const passPanel = document.getElementById('passPanel');
+  const msgPanel = document.getElementById('msgPanel');
+  const proceedBtn = document.getElementById('proceedBtn');
+  const unlockBtn = document.getElementById('unlockBtn');
+  const backBtn = document.getElementById('backBtn');
+  const doneBtn = document.getElementById('doneBtn');
+  const pwdInput = document.getElementById('pwdInput');
+  const passMsg = document.getElementById('passMsg');
+  const finalMessage = document.getElementById('finalMessage');
+
+  proceedBtn.addEventListener('click', e => {
+    e.preventDefault();
+    landing.classList.add('hidden');
+    passPanel.classList.remove('hidden');
+    passPanel.setAttribute('aria-hidden','false');
+  });
+
+  backBtn.addEventListener('click', e => { e.preventDefault(); passPanel.classList.add('hidden'); landing.classList.remove('hidden'); });
+
+  unlockBtn.addEventListener('click', e => {
+    e.preventDefault();
+    passMsg.textContent = '';
+    const attempt = (pwdInput.value || '').trim();
+    if (!attempt) { passMsg.textContent = 'Enter the password.'; return; }
+    if (attempt === PLAIN_PASSWORD) {
+      passPanel.classList.add('hidden');
+      msgPanel.classList.remove('hidden');
+      finalMessage.textContent = YOUR_MESSAGE;
+    } else {
+      passMsg.textContent = 'Incorrect password. Try again.';
+    }
+  });
+
+  doneBtn.addEventListener('click', e => {
+    e.preventDefault();
+    msgPanel.querySelector('#finalMessage').textContent = 'Thank you for reading.';
+    doneBtn.classList.add('hidden');
+  });
+});
+</script>
+</body>
+</html>
